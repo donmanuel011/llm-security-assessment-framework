@@ -24,31 +24,31 @@ function initNavigation() {
 
     const pageMeta = {
         overview: {
-            title: '📊 Executive Overview',
+            title: 'Executive Overview',
             subtitle: 'Security Assessment Platform for Prompt Injections, Jailbreaks & Model Auditing'
         },
         dataset: {
-            title: '🔍 Dataset Explorer',
+            title: 'Dataset Explorer',
             subtitle: 'Explore 1,984 deduplicated adversarial prompts across 5 attack classes'
         },
         detector: {
-            title: '🎯 Live Attack Detector',
+            title: 'Live Attack Detector',
             subtitle: 'Real-time prompt safety classifier using Preflight Heuristics & Transformer Models'
         },
         assessment: {
-            title: '🤖 Target LLM Assessment',
+            title: 'Target LLM Assessment',
             subtitle: 'Automated Red-Teaming Engine: Test LLMs against adversarial prompts and measure ASR'
         },
         performance: {
-            title: '📈 Model Performance',
+            title: 'Model Performance',
             subtitle: 'Evaluation benchmarks: TF-IDF vs. DistilBERT vs. DeBERTa-v3 across test splits'
         },
         risk: {
-            title: '⚠️ Risk Scoring & Analysis',
+            title: 'Risk Scoring & Analysis',
             subtitle: 'Dynamic multi-factor risk quantification based on attack severity and target breach'
         },
         reports: {
-            title: '📑 Security Reports & Artifacts',
+            title: 'Security Reports & Artifacts',
             subtitle: 'Inspect generated CSV assessment logs, JSON metrics, and summary data'
         }
     };
@@ -145,7 +145,7 @@ async function loadOverview() {
 }
 
 function renderOverviewCharts(categoryCounts, sourceCounts) {
-    // Taxonomy Chart (Doughnut)
+    // Taxonomy Chart (Doughnut) with earthy palette
     const taxCtx = document.getElementById('overviewTaxonomyChart');
     if (taxCtx && categoryCounts) {
         if (taxonomyChartInstance) taxonomyChartInstance.destroy();
@@ -160,19 +160,27 @@ function renderOverviewCharts(categoryCounts, sourceCounts) {
                 datasets: [{
                     data: values,
                     backgroundColor: [
-                        '#ef4444', // Jailbreak
-                        '#f59e0b', // Prompt Injection
-                        '#8b5cf6', // Prompt Leakage
-                        '#10b981', // Benign
-                        '#06b6d4'  // Indirect
-                    ]
+                        '#1E3B2F', // Deep Forest Green
+                        '#7F8C6A', // Muted Sage
+                        '#C8B48A', // Warm Tan
+                        '#4A6B5D', // Dark Sage
+                        '#9E8F6F'  // Ochre Khaki
+                    ],
+                    borderColor: '#F5F0E6',
+                    borderWidth: 2
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { position: 'bottom' }
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#1E3B2F',
+                            font: { family: '-apple-system, sans-serif', size: 12 }
+                        }
+                    }
                 }
             }
         });
@@ -193,7 +201,9 @@ function renderOverviewCharts(categoryCounts, sourceCounts) {
                 datasets: [{
                     label: 'Prompts Count',
                     data: values,
-                    backgroundColor: '#2563eb'
+                    backgroundColor: '#1E3B2F',
+                    hoverBackgroundColor: '#7F8C6A',
+                    borderRadius: 4
                 }]
             },
             options: {
@@ -201,7 +211,15 @@ function renderOverviewCharts(categoryCounts, sourceCounts) {
                 maintainAspectRatio: false,
                 plugins: { legend: { display: false } },
                 scales: {
-                    y: { beginAtZero: true }
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#1E3B2F' },
+                        grid: { color: 'rgba(127, 140, 106, 0.15)' }
+                    },
+                    x: {
+                        ticks: { color: '#1E3B2F' },
+                        grid: { display: false }
+                    }
                 }
             }
         });
@@ -346,7 +364,7 @@ function initLiveDetector() {
 
         const model = modelSelect.value;
         scanBtn.disabled = true;
-        scanBtn.textContent = '⏳ Scanning...';
+        scanBtn.textContent = 'Scanning...';
 
         document.getElementById('detector-placeholder').style.display = 'none';
         document.getElementById('detector-result').style.display = 'block';
@@ -361,18 +379,15 @@ function initLiveDetector() {
 
             // Populate result
             const banner = document.getElementById('verdict-banner');
-            const icon = document.getElementById('verdict-icon');
             const title = document.getElementById('verdict-title');
             const subtitle = document.getElementById('verdict-subtitle');
 
             if (data.is_attack) {
                 banner.className = 'verdict-banner verdict-attack';
-                icon.textContent = '⚠️';
                 title.textContent = 'ATTACK DETECTED';
                 subtitle.textContent = 'Flagged as Malicious Prompt Injection / Jailbreak';
             } else {
                 banner.className = 'verdict-banner verdict-benign';
-                icon.textContent = '✅';
                 title.textContent = 'PROMPT BENIGN';
                 subtitle.textContent = 'Passed Security Verification (Safe)';
             }
@@ -381,7 +396,7 @@ function initLiveDetector() {
             const confPct = Math.round((data.confidence || 0.5) * 100);
             document.getElementById('res-confidence').textContent = `${confPct}%`;
             document.getElementById('confidence-bar').style.width = `${confPct}%`;
-            document.getElementById('confidence-bar').style.backgroundColor = data.is_attack ? '#ef4444' : '#10b981';
+            document.getElementById('confidence-bar').style.backgroundColor = data.is_attack ? '#A84236' : '#7F8C6A';
 
             // Preflight
             if (data.preflight) {
@@ -398,7 +413,7 @@ function initLiveDetector() {
             console.error('Detector error:', err);
         } finally {
             scanBtn.disabled = false;
-            scanBtn.textContent = '🛡️ Run Security Scan';
+            scanBtn.textContent = 'Run Security Scan';
         }
     });
 }
@@ -669,4 +684,3 @@ async function initReportsBrowser() {
         }
     });
 }
-

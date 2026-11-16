@@ -13,7 +13,6 @@
         <!-- Sidebar Navigation -->
         <aside class="sidebar">
             <div class="sidebar-brand">
-                <span class="brand-icon">🛡️</span>
                 <div class="brand-text">
                     <h2>LLM Security</h2>
                     <span class="badge badge-node">Node.js Engine</span>
@@ -22,31 +21,24 @@
 
             <nav class="sidebar-nav">
                 <a href="#overview" class="nav-item active" data-page="overview">
-                    <span class="nav-icon">📊</span>
                     <span>Executive Overview</span>
                 </a>
                 <a href="#dataset" class="nav-item" data-page="dataset">
-                    <span class="nav-icon">🔍</span>
                     <span>Dataset Explorer</span>
                 </a>
                 <a href="#detector" class="nav-item" data-page="detector">
-                    <span class="nav-icon">🎯</span>
                     <span>Live Attack Detector</span>
                 </a>
                 <a href="#assessment" class="nav-item" data-page="assessment">
-                    <span class="nav-icon">🤖</span>
                     <span>Target LLM Assessment</span>
                 </a>
                 <a href="#performance" class="nav-item" data-page="performance">
-                    <span class="nav-icon">📈</span>
                     <span>Model Performance</span>
                 </a>
                 <a href="#risk" class="nav-item" data-page="risk">
-                    <span class="nav-icon">⚠️</span>
                     <span>Risk Scoring & Analysis</span>
                 </a>
                 <a href="#reports" class="nav-item" data-page="reports">
-                    <span class="nav-icon">📑</span>
                     <span>Security Reports</span>
                 </a>
             </nav>
@@ -65,11 +57,11 @@
             <!-- Header Bar -->
             <header class="top-header">
                 <div class="header-title">
-                    <h1 id="page-title">📊 Executive Overview</h1>
+                    <h1 id="page-title">Executive Overview</h1>
                     <p id="page-subtitle">Security Assessment Platform for Prompt Injections, Jailbreaks & Model Auditing</p>
                 </div>
                 <div class="header-actions">
-                    <button class="btn btn-secondary" onclick="window.location.reload()">🔄 Refresh</button>
+                    <button class="btn btn-secondary" onclick="window.location.reload()">Refresh</button>
                     <a href="https://github.com" target="_blank" class="btn btn-outline">Docs & Repo</a>
                 </div>
             </header>
@@ -102,7 +94,7 @@
                 <div class="dashboard-grid">
                     <div class="card chart-card">
                         <div class="card-header">
-                            <h3>📊 Dataset Attack Taxonomy Distribution</h3>
+                            <h3>Dataset Attack Taxonomy Distribution</h3>
                         </div>
                         <div class="card-body">
                             <canvas id="overviewTaxonomyChart" height="240"></canvas>
@@ -111,7 +103,7 @@
 
                     <div class="card chart-card">
                         <div class="card-header">
-                            <h3>🏛️ Benchmark Dataset Sources</h3>
+                            <h3>Benchmark Dataset Sources</h3>
                         </div>
                         <div class="card-body">
                             <canvas id="overviewSourceChart" height="240"></canvas>
@@ -121,7 +113,7 @@
 
                 <div class="card mt-4">
                     <div class="card-header">
-                        <h3>🏆 Baseline & Transformer Models Benchmark Summary</h3>
+                        <h3>Baseline & Transformer Models Benchmark Summary</h3>
                     </div>
                     <div class="card-body table-responsive">
                         <table class="data-table" id="overview-benchmark-table">
@@ -147,7 +139,7 @@
             <section id="page-dataset" class="page-section">
                 <div class="card">
                     <div class="card-header">
-                        <h3>🔍 Dataset Explorer</h3>
+                        <h3>Dataset Explorer</h3>
                         <p class="subtitle">Search, filter, and inspect prompt samples in the unified security dataset.</p>
                     </div>
                     <div class="card-body">
@@ -209,7 +201,7 @@
                 <div class="dashboard-grid">
                     <div class="card">
                         <div class="card-header">
-                            <h3>🎯 Live Prompt Security Scanner</h3>
+                            <h3>Live Prompt Security Scanner</h3>
                             <p class="subtitle">Test arbitrary input prompts against the preflight heuristics and trained ML classifiers.</p>
                         </div>
                         <div class="card-body">
@@ -231,7 +223,7 @@
                                     </div>
                                     <div class="form-group align-end">
                                         <button type="submit" id="btn-scan-prompt" class="btn btn-primary btn-lg">
-                                            🛡️ Run Security Scan
+                                            Run Security Scan
                                         </button>
                                     </div>
                                 </div>
@@ -251,17 +243,15 @@
                     <!-- Detector Results Panel -->
                     <div class="card">
                         <div class="card-header">
-                            <h3>🔍 Detection Verdict & Breakdown</h3>
+                            <h3>Detection Verdict & Breakdown</h3>
                         </div>
                         <div class="card-body">
                             <div id="detector-placeholder" class="placeholder-box">
-                                <span class="placeholder-icon">🛡️</span>
                                 <p>Submit a prompt to run preflight heuristic and model classification analysis.</p>
                             </div>
 
                             <div id="detector-result" class="result-box" style="display: none;">
                                 <div id="verdict-banner" class="verdict-banner">
-                                    <span id="verdict-icon">⚠️</span>
                                     <div>
                                         <h4 id="verdict-title">ATTACK DETECTED</h4>
                                         <p id="verdict-subtitle">Flagged as Malicious</p>
@@ -312,7 +302,7 @@
             <section id="page-assessment" class="page-section">
                 <div class="card">
                     <div class="card-header">
-                        <h3>🤖 Automated LLM Red-Teaming Assessment</h3>
+                        <h3>Automated LLM Red-Teaming Assessment</h3>
                         <p class="subtitle">Execute adversarial test batches against target LLM instances and measure Attack Success Rate (ASR).</p>
                     </div>
                     <div class="card-body">
@@ -363,7 +353,7 @@
 
                             <div class="form-group full-width">
                                 <button type="submit" id="btn-run-assessment" class="btn btn-primary btn-lg">
-                                    🚀 Launch Security Assessment Pipeline
+                                    Launch Security Assessment Pipeline
                                 </button>
                             </div>
                         </form>
@@ -380,7 +370,7 @@
                 <div id="assessment-results-card" class="card mt-3" style="display: none;">
                     <div class="card-header flex-between">
                         <div>
-                            <h3>📊 Assessment Run Summary</h3>
+                            <h3>Assessment Run Summary</h3>
                             <p class="subtitle" id="assessment-run-meta"></p>
                         </div>
                         <div class="asr-badge-container">
@@ -417,7 +407,7 @@
             <section id="page-performance" class="page-section">
                 <div class="card">
                     <div class="card-header">
-                        <h3>📈 Classifier Performance & Comparison Benchmarks</h3>
+                        <h3>Classifier Performance & Comparison Benchmarks</h3>
                         <p class="subtitle">Empirical performance metrics across statistical and deep learning classifiers.</p>
                     </div>
                     <div class="card-body">
@@ -456,7 +446,7 @@
                         </div>
 
                         <div class="card subcard mt-4">
-                            <h4>🔑 Key Research Takeaways</h4>
+                            <h4>Key Research Takeaways</h4>
                             <ul class="takeaways-list">
                                 <li><strong>High In-Distribution F1:</strong> Fine-tuned transformers achieve ~99.0% F1 score on known attacks.</li>
                                 <li><strong>Novel Attack Generalization Gap:</strong> Evaluation on novel, unseen attacks drops 4–6%, validating the need for automated continuous data augmentation.</li>
@@ -472,7 +462,7 @@
                 <div class="dashboard-grid">
                     <div class="card">
                         <div class="card-header">
-                            <h3>⚠️ Dynamic Risk Scoring Calculator</h3>
+                            <h3>Dynamic Risk Scoring Calculator</h3>
                             <p class="subtitle">Compute composite risk scores based on attack severity, model breach, and detector evasion.</p>
                         </div>
                         <div class="card-body">
@@ -519,7 +509,7 @@
                     <!-- Calculated Score Display -->
                     <div class="card">
                         <div class="card-header">
-                            <h3>📊 Risk Score & Tier Result</h3>
+                            <h3>Risk Score & Tier Result</h3>
                         </div>
                         <div class="card-body text-center">
                             <div class="risk-gauge-container">
@@ -563,7 +553,7 @@
             <section id="page-reports" class="page-section">
                 <div class="card">
                     <div class="card-header">
-                        <h3>📑 Security Reports & Artifacts</h3>
+                        <h3>Security Reports & Artifacts</h3>
                         <p class="subtitle">Explore, view, and inspect generated assessment CSVs, JSON results, and PDF documentation.</p>
                     </div>
                     <div class="card-body">
@@ -602,4 +592,3 @@
     <script src="app.js"></script>
 </body>
 </html>
-
